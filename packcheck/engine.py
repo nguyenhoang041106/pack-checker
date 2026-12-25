@@ -43,7 +43,7 @@ def check(test_text, key_text=None, *, grade=None, second_key=None, ignore=(),
         key = parse_key(key_text)
         if test.embedded_key.strip():
             findings.append(Finding(
-                "K007", "warning", "The test file also has its own answer key section. "
+                "K009", "warning", "The test file also has its own answer key section. "
                 "Only the key file was checked, and students must not receive this file.",
                 None, test.embedded_key_line))
     if grade is not None:

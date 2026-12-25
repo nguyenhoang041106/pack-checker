@@ -21,7 +21,7 @@ def build_parser():
     parser.add_argument("test", help="test file")
     parser.add_argument("key", nargs="?",
                         help="answer key file (leave out if the test has an ANSWER KEY part)")
-    parser.add_argument("--grade", type=int, help="target school grade, 3 to 12")
+    parser.add_argument("--grade", type=int, help="target school grade, 1 to 12")
     parser.add_argument("--allow", metavar="FILE",
                         help="words taught in class: not reported as too hard")
     parser.add_argument("--word-margin", type=int, default=0, choices=(0, 1, 2),

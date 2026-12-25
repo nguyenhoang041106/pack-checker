@@ -2,7 +2,7 @@ import unittest
 
 from tests.helpers import GOOD_KEY, GOOD_TEST, codes, findings
 
-KEY_CODES = {"K001", "K002", "K003", "K004", "K005", "K006", "K007", "K008"}
+KEY_CODES = {"K001", "K002", "K003", "K004", "K005", "K006", "K007", "K008", "K009"}
 
 
 def key_codes(key, test=GOOD_TEST, **options):
@@ -62,6 +62,17 @@ class KeyChecks(unittest.TestCase):
     def test_second_solver_left_a_question_out(self):
         found = findings(GOOD_TEST, GOOD_KEY, "K008", second_key="1. B\n")
         self.assertEqual([(f.question, f.severity) for f in found], [(2, "info")])
+
+
+
+
+class KeyInTwoPlaces(unittest.TestCase):
+    def test_has_its_own_code(self):
+        # K007 means a key line could not be used; this is a different problem.
+        from packcheck.engine import check
+        report = check("1. x\nA. a\nB. b\nANSWER KEY\n1. A\n", "1. A\n",
+                       translations=False)
+        self.assertEqual([f.code for f in report.findings if f.code[0] == "K"], ["K009"])
 
 
 if __name__ == "__main__":
