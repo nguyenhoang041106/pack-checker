@@ -1,0 +1,13 @@
+packcheck: test.txt
+grade 8, 16 questions
+Keyed answers: A 3, B 3, C 6, D 4
+
+WARNINGS (1)
+  Q6   B003  C is the answer 6 times in a row, questions 6 to 11.
+
+NOTES (1)
+  Q4   V002  'nam' is not in the word list (a name, a typo or a rare word): question 4.
+
+Result: 0 errors, 1 warning, 1 note
+Rules only: a clean result does not mean the answers are right.
+exit 0

@@ -1,0 +1,14 @@
+packcheck: test.txt
+grade 8, 16 questions
+Keyed answers: A 2, B 11, C 2, D 1
+
+WARNINGS (2)
+  -    B001  B is the answer 11 times. Expected 2 to 6 of 16.
+  -    B002  D is the answer 1 times. Expected 2 to 6 of 16.
+
+NOTES (1)
+  Q4   V002  'nam' is not in the word list (a name, a typo or a rare word): question 4.
+
+Result: 0 errors, 2 warnings, 1 note
+Rules only: a clean result does not mean the answers are right.
+exit 0

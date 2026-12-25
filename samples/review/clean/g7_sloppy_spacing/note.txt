@@ -1,0 +1,1 @@
+fault-free: no space after dots, lowercase headers, 'VI :', '1-A' key

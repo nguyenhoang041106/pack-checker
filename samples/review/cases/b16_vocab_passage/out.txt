@@ -1,0 +1,16 @@
+packcheck: test.txt
+grade 6, 8 questions
+Keyed answers: A 2, B 2, C 2, D 2
+
+WARNINGS (3)
+  -    V001  'magnificent' is B1, above grade 6 (limit A2): a passage.
+  -    V001  'remarkable' is B1, above grade 6 (limit A2): a passage.
+  -    V002  'biodiversity' is not in the word list (a typo or a rare word): a passage.
+
+NOTES (2)
+  -    V002  'minh' is not in the word list (a name, a typo or a rare word): a passage.
+  Q4   V002  'lan' is not in the word list (a name, a typo or a rare word): question 4.
+
+Result: 0 errors, 3 warnings, 2 notes
+Rules only: a clean result does not mean the answers are right.
+exit 0

@@ -1,0 +1,13 @@
+packcheck: test.txt
+grade 9, 12 questions
+Keyed answers: A 4, B 3, C 2, D 3
+
+WARNINGS (4)
+  Q4   V002  'clay' is not in the word list (a typo or a rare word): a passage and question 4.
+  Q10  V001  'smiled' is B1, above grade 9 (limit A2): a passage and question 10.
+  Q10  V001  'react' is B1, above grade 9 (limit A2): question 10.
+  Q10  V001  'shouted' is B1, above grade 9 (limit A2): question 10.
+
+Result: 0 errors, 4 warnings, 0 notes
+Rules only: a clean result does not mean the answers are right.
+exit 0

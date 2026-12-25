@@ -1,0 +1,1 @@
+fault-free: CRLF+BOM, 1) A) style, tabs, '1B 2A' key

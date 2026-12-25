@@ -1,0 +1,13 @@
+packcheck: test.txt
+grade 6, 8 questions
+Keyed answers: A 2, B 2, C 2, D 2
+
+WARNINGS (1)
+  Q2   V002  'procrastinate' is not in the word list (a typo or a rare word): question 2.
+
+NOTES (1)
+  Q4   V002  'lan' is not in the word list (a name, a typo or a rare word): question 4.
+
+Result: 0 errors, 1 warning, 1 note
+Rules only: a clean result does not mean the answers are right.
+exit 0

@@ -1,0 +1,15 @@
+packcheck: test.txt
+grade 6, 12 questions
+Keyed answers: A 3, B 3, C 3, D 3
+
+WARNINGS (3)
+  Q1   B004  The key repeats the pattern ACDB from question 1 to 12.
+  Q2   V002  'attic' is not in the word list (a typo or a rare word): question 2.
+  Q8   V002  'của' is not in the word list (a typo or a rare word): question 8.
+
+NOTES (1)
+  Q8   V002  'lans' is not in the word list (a name, a typo or a rare word): question 8.
+
+Result: 0 errors, 3 warnings, 1 note
+Rules only: a clean result does not mean the answers are right.
+exit 0

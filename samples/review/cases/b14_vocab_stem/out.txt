@@ -1,0 +1,14 @@
+packcheck: test.txt
+grade 6, 8 questions
+Keyed answers: A 2, B 2, C 2, D 2
+
+WARNINGS (1)
+  Q8   V001  'meticulous' is C2, above grade 6 (limit A2): question 8.
+
+NOTES (2)
+  Q4   V002  'lan' is not in the word list (a name, a typo or a rare word): question 4.
+  Q8   O007  The keyed option B is much longer than the others, which gives it away. (test.txt line 35)
+
+Result: 0 errors, 1 warning, 2 notes
+Rules only: a clean result does not mean the answers are right.
+exit 0

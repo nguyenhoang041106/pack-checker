@@ -1,0 +1,18 @@
+packcheck: test.txt
+grade 8, 8 questions
+Keyed answers: A 2, B 2, C 1, D 3
+
+ERRORS (2)
+  Q4   P001  Question number 4 is used twice. (test.txt line 22)
+  Q5   K002  The key has an answer for question 5, which is not in the test. (key.txt line 5)
+
+WARNINGS (2)
+  Q4   K005  The key's answer text 'taller' does not match option D ('in'). (key.txt line 4)
+  Q6   P002  Question 6 follows question 4. (test.txt line 26)
+
+NOTES (1)
+  Q4   V002  'lan' is not in the word list (a name, a typo or a rare word): question 4.
+
+Result: 2 errors, 2 warnings, 1 note
+Rules only: a clean result does not mean the answers are right.
+exit 1

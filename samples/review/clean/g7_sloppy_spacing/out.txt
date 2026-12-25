@@ -1,0 +1,28 @@
+packcheck: test.txt
+grade 8, 11 questions
+Keyed answers: A 3, B 3, C 2, D 2
+
+ERRORS (4)
+  -    P007  Option line outside any question: 'A.develop   B.develops  C.developing   D.to develop' (test.txt line 6)
+  Q1   K002  The key has an answer for question 1, which is not in the test. (key.txt line 1)
+  Q2   K004  The key says D, but the options are A. (key.txt line 2)
+  Q2   O004  Only one option. (test.txt line 8)
+
+WARNINGS (8)
+  Q2   V001  'robot' is B1, above grade 8 (limit A2): questions 2, 9.
+  Q2   V001  'housework' is B1, above grade 8 (limit A2): question 2.
+  Q4   V001  'searched' is B1, above grade 8 (limit A2): question 4.
+  Q5   V001  'charge' is B1, above grade 8 (limit A2): question 5.
+  Q5   V001  'charging' is B1, above grade 8 (limit A2): question 5.
+  Q5   V001  'charges' is B1, above grade 8 (limit A2): question 5.
+  Q8   V001  'useless' is B1, above grade 8 (limit A2): question 8.
+  Q12  V001  'lab' is B1, above grade 8 (limit A2): question 12.
+
+NOTES (3)
+  -    P006  Text outside any question is checked as a passage: '1.Scientists ____ new medicines.' (test.txt line 5)
+  Q10  V002  'quickness' is not in the word list (perhaps a deliberately wrong word form): question 10.
+  Q10  V002  'quicken' is not in the word list (perhaps a deliberately wrong word form): question 10.
+
+Result: 4 errors, 8 warnings, 3 notes
+Rules only: a clean result does not mean the answers are right.
+exit 1

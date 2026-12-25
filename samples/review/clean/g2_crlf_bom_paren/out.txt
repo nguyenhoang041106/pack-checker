@@ -1,0 +1,21 @@
+packcheck: test.txt
+grade 8, 12 questions
+Keyed answers: A 3, B 3, C 3, D 3
+
+WARNINGS (9)
+  Q1   V001  'hang' is B1, above grade 8 (limit A2): question 1.
+  Q1   V001  'hanging' is B1, above grade 8 (limit A2): question 1.
+  Q1   V001  'hung' is B1, above grade 8 (limit A2): question 1.
+  Q1   V001  'hangs' is B1, above grade 8 (limit A2): question 1.
+  Q4   V001  'harvesting' is C1, above grade 8 (limit A2): question 4.
+  Q6   V001  'keen' is B2, above grade 8 (limit A2): question 6.
+  Q9   V001  'mount' is B1, above grade 8 (limit A2): question 9.
+  Q10  V001  'protect' is B1, above grade 8 (limit A2): question 10.
+  Q10  V001  'environment' is B2, above grade 8 (limit A2): question 10.
+
+NOTES (1)
+  Q12  V002  'lan' is not in the word list (a name, a typo or a rare word): question 12.
+
+Result: 0 errors, 9 warnings, 1 note
+Rules only: a clean result does not mean the answers are right.
+exit 0

@@ -18,12 +18,13 @@ sys.path.insert(0, str(ROOT))
 from packcheck import check  # noqa: E402
 
 FAMILIES = {"options": "OQ", "ambiguous": "O", "key": "KP", "distribution": "B",
-            "vocabulary": "V", "translation": "T"}
+            "vocabulary": "V", "translation": "T", "layout": "PKOQ"}
 
 
 def run(folder, **options):
-    report = check((folder / "test.txt").read_text(encoding="utf-8"),
-                   (folder / "key.txt").read_text(encoding="utf-8"), **options)
+    key = folder / "key.txt"  # absent when the key is at the end of the test
+    report = check((folder / "test.txt").read_text(encoding="utf-8-sig"),
+                   key.read_text(encoding="utf-8-sig") if key.exists() else None, **options)
     loud = [f for f in report.findings if f.severity != "info"]
     quiet = [f for f in report.findings if f.severity == "info"]
     return loud, quiet
@@ -116,12 +117,31 @@ def blind_set():
              f"{tally(loose)}; {loose_alarms} of {len(loose_clean)} clean tests raise an error "
              "or warning.", "", "| Category | Result |", "|---|---|"]
     for category in FAMILIES:
-        lines.append(f"| {category} | {tally([r for r in rows if r['kind'] == category])} |")
+        of_kind = [r for r in rows if r["kind"] == category]
+        if of_kind:
+            lines.append(f"| {category} | {tally(of_kind)} |")
     lines += ["", *table(rows), "",
               f"### Clean tests: {alarms} of {len(clean)} raised an error or warning", "",
               "| Case | Alarms |", "|---|---|"]
     lines += [f"| {r['case']} | {', '.join(r['extra']) or '-'} |" for r in clean]
     return lines + [""]
+
+
+def review_set():
+    folder = ROOT / "samples" / "review"
+    rows = cases(folder / "cases")
+    clean = cases(folder / "clean")
+    alarms = sum(bool(r["extra"]) for r in clean)
+    loose = sum(bool(r["extra"]) for r in cases(folder / "clean", word_margin=1))
+    return ["## Broken tests written by the reviewer", "",
+            "Written by a second separate agent, which was told to write them before reading "
+            "the code. It was stopped before it could report. These are not blind either once "
+            "the checker has been changed in response; the first run is in "
+            "[blind-run-2.md](blind-run-2.md).", "",
+            f"### All broken cases: {tally(rows)}", "", *table(rows), "",
+            f"### Clean tests: {alarms} of {len(clean)} raised an error or warning "
+            f"({loose} with `--word-margin 1`)", "", "| Case | Alarms |", "|---|---|",
+            *[f"| {r['case']} | {', '.join(r['extra']) or '-'} |" for r in clean], ""]
 
 
 def main():
@@ -133,6 +153,8 @@ def main():
              *own_set()]
     if (ROOT / "samples" / "heldout").is_dir():
         lines += blind_set()
+    if (ROOT / "samples" / "review").is_dir():
+        lines += review_set()
     text = "\n".join(lines)
     if args.write:
         args.write.write_text(text, encoding="utf-8", newline="\n")

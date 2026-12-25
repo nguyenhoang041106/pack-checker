@@ -1,0 +1,14 @@
+packcheck: test.txt
+grade 6, 12 questions
+Keyed answers: A 3, B 3, C 3, D 3
+
+WARNINGS (1)
+  Q12  V001  'gym' is B1, above grade 6 (limit A2): question 12.
+
+NOTES (2)
+  Q6   V002  'nam' is not in the word list (a name, a typo or a rare word): question 6.
+  Q8   V002  'english' is not in the word list (a name, a typo or a rare word): question 8.
+
+Result: 0 errors, 1 warning, 2 notes
+Rules only: a clean result does not mean the answers are right.
+exit 0

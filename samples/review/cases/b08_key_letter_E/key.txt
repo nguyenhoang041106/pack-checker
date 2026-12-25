@@ -1,0 +1,8 @@
+1. B | plays
+2. C | visited
+3. A | an
+4. E
+5. C | for
+6. A | is sleeping
+7. D | must
+8. B | reading

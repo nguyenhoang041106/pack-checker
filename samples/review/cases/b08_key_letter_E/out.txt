@@ -1,0 +1,13 @@
+packcheck: test.txt
+grade 8, 8 questions
+Keyed answers: A 2, B 2, C 2, D 1
+
+ERRORS (1)
+  Q4   K004  The key says E, but the options are A, B, C, D. (key.txt line 4)
+
+NOTES (1)
+  Q4   V002  'lan' is not in the word list (a name, a typo or a rare word): question 4.
+
+Result: 1 error, 0 warnings, 1 note
+Rules only: a clean result does not mean the answers are right.
+exit 1

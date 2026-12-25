@@ -1,0 +1,13 @@
+packcheck: test.txt
+grade 12, 12 questions
+Keyed answers: A 3, B 3, C 2, D 4
+
+WARNINGS (4)
+  -    V001  'project' is B2, above grade 12 (limit B1): a passage.
+  Q11  V001  'submit' is B2, above grade 12 (limit B1): question 11.
+  Q11  V001  'submitted' is B2, above grade 12 (limit B1): question 11.
+  Q11  V001  'submitting' is B2, above grade 12 (limit B1): question 11.
+
+Result: 0 errors, 4 warnings, 0 notes
+Rules only: a clean result does not mean the answers are right.
+exit 0
