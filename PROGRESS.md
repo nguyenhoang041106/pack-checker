@@ -34,4 +34,13 @@ Done and tested:
   defects the tool cannot see. `tools/scoreboard.py` reports caught and missed.
 - Result on this set: 31 of 33 claimed defects flagged, 2 only noted; 0 of 8 others.
 
-Next: Word file input, a blank sheet for a second solver, the blind evaluation set.
+## Milestone 5: Word files and a second solver (25 Dec 2026)
+
+Done and tested:
+- `.docx` input with the standard library: paragraphs, tables (including a key drawn as
+  a grid), automatic list numbers. Pictures, text boxes, symbols and footnotes are
+  reported as not read. Checked against files made by python-docx and by LibreOffice.
+- `--blind-sheet` prints the test with no key and no translations, for a second solver;
+  `--second-key` compares their answers. `--show-text` shows what was read.
+
+Next: the blind evaluation set, then an independent review.

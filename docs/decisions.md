@@ -100,3 +100,12 @@ Each entry says what was chosen and why. Dates are 2026.
 - **Two sets of broken tests:** one written with the checks, and one written by a separate
   agent that never saw the code. The first shows that the rules work as designed; only the
   second says much about real use.
+
+## 25 Dec: improvements after the core
+
+- **Word files.** Tests are often kept as .docx. They are read with the standard library,
+  so nothing has to be installed. PDF is not read: it would need another package and the
+  layout is easy to misread.
+- **Blind sheet and second key.** The defects rules cannot see (a wrong key, two right
+  answers, no right answer) are exactly what a second solver finds. The sheet leaves out
+  translations because they are written with the answers filled in.

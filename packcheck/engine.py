@@ -31,9 +31,10 @@ def _order(finding):
 
 
 def check(test_text, key_text=None, *, grade=None, second_key=None, ignore=(),
-          balance_tolerance=0.4, allow=(), translations=True):
+          balance_tolerance=0.4, allow=(), translations=True,
+          notes=()):
     test = parse_test(test_text)
-    findings = []
+    findings = list(notes)  # problems met while reading the files
     if key_text is None:
         if not test.embedded_key.strip():
             raise NoKey("No answer key given and no 'ANSWER KEY' section in the test.")

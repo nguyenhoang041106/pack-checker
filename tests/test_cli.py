@@ -107,6 +107,30 @@ class CommandLine(unittest.TestCase):
         self.assertTrue(all(len(line) <= 40 for line in done.stdout.splitlines()),
                         done.stdout)
 
+    def test_blind_sheet_needs_no_key_and_hides_it(self):
+        path = self.file("one.txt", block(GOOD_TEST) + "\nANSWER KEY\n1. B\n2. C\n")
+        done = self.run_tool(path, "--blind-sheet")
+        self.assertEqual(done.returncode, 0, done.stderr)
+        self.assertNotIn("ANSWER KEY", done.stdout)
+        self.assertNotIn("sữa", done.stdout)
+
+    def test_show_text_numbers_the_lines(self):
+        test, _ = self.good()
+        done = self.run_tool(test, "--show-text")
+        self.assertIn("   1  Title: Small good test", done.stdout)
+
+    def test_second_key_file(self):
+        test, key = self.good()
+        done = self.run_tool(test, key, "--second-key", self.file("s.txt", "1. B\n2. A\n"))
+        self.assertIn("K008", done.stdout)
+
+    def test_allow_file(self):
+        test = self.file("t.txt", "Grade: 6\n1. A meticulous cat.\nA. a\nB. b\nVI: Một con mèo kỹ tính.\n")
+        key = self.file("k.txt", "1. A\n")
+        self.assertIn("meticulous", self.run_tool(test, key).stdout)
+        allow = self.file("allow.txt", "meticulous, sustainable\n")
+        self.assertNotIn("meticulous", self.run_tool(test, key, "--allow", allow).stdout)
+
 
 if __name__ == "__main__":
     unittest.main()

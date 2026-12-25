@@ -1,9 +1,18 @@
 """Read input files as text."""
 from pathlib import Path
 
+from .docx import read_docx
+from .errors import Unreadable
 
-class Unreadable(ValueError):
-    pass
+
+def load(path):
+    """(text, findings about the file itself) for a .txt or .docx file."""
+    suffix = Path(path).suffix.lower()
+    if suffix == ".docx":
+        return read_docx(path)
+    if suffix in (".doc", ".pdf", ".odt", ".rtf"):
+        raise Unreadable(f"{path}: {suffix} files are not read. Save it as .docx or .txt.")
+    return read_text(path), []
 
 
 def read_text(path):
