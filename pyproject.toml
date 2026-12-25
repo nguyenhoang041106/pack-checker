@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "packcheck"
+version = "0.1.0"
+description = "Check an English test and its answer key before sending them"
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [{ name = "Nguyễn Hoàng" }]
+dependencies = []
+
+[project.scripts]
+packcheck = "packcheck.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["packcheck*"]
+
+[tool.setuptools.package-data]
+packcheck = ["data/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
