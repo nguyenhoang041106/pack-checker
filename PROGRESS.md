@@ -65,4 +65,12 @@ Done and tested:
   written two ways, answer marks left in the test, the second-solver sheet.
 - Same set afterwards (not blind): 25 of 29, 8 of 8 (5 with `--word-margin 1`).
 
-Not done: the independent code review did not finish. Not run on Windows. Not pushed.
+Not done at this milestone: the independent code review did not finish.
+
+## Milestone 8: published (25 Dec 2026)
+
+- The repository was created by the owner and the history pushed to `main`.
+- Added a test workflow for Linux and Windows on Python 3.9 and 3.13.
+- Fixed: the tool did not start on Python 3.9, although 3.9 was stated as supported.
+
+Open: independent code review; a trial on a real test.

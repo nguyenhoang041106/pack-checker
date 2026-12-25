@@ -169,3 +169,13 @@ Changed in response:
 
 Left alone: a lost blank, a paraphrased translation from another question, two right
 answers and a wrong bare letter (need meaning), and words the list rates above the grade.
+
+## 25 Dec: publishing
+
+- The repository now exists (it could not be reached during the build) and the owner
+  approved the push.
+- **A test workflow was added** so that Windows and the oldest supported Python are tried
+  on every push; neither had been tried during the build.
+- **No web page is deployed.** The request ruled out a website.
+- **Python 3.9 failed** on import: type hints such as `int | None` need 3.10 unless
+  evaluation is postponed. Fixed in `model.py`.
