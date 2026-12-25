@@ -1,0 +1,6 @@
+1. C | library
+2. A | post office
+3. D | garden
+4. B | light
+5. D | artist
+6. A | bridge

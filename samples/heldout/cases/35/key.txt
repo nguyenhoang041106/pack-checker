@@ -1,0 +1,5 @@
+1. B | short
+2. D | perform
+3. A | musician
+4. C | watched
+5. B | famous

@@ -1,0 +1,5 @@
+1. D | where
+2. A | who
+3. C | would study
+4. B | getting
+5. C | was sent
