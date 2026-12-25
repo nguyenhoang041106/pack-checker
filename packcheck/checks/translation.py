@@ -1,0 +1,76 @@
+"""Is every English sentence translated into Vietnamese, and plausibly so?
+
+These checks look at the shape of a translation. They cannot tell whether it is right.
+"""
+import re
+import unicodedata
+
+from ..model import Finding
+from ..textutil import comparable
+
+PLACEHOLDER = re.compile(r"(?i)\b(?:todo|tbd|fixme|xxx+)\b|chưa\s+dịch|dịch\s+sau|\?{3}")
+BLANK = re.compile(r"_{2,}|\.{4,}|…{2,}|\(\d+\)\s*_+")
+NUMBER = re.compile(r"\d+")
+BLANK_NUMBER = re.compile(r"\(\d+\)")
+
+
+def looks_vietnamese(text):
+    decomposed = unicodedata.normalize("NFD", text)
+    return "đ" in text.casefold() or any(unicodedata.combining(c) for c in decomposed)
+
+
+def _items(test):
+    """(question number or None, line, English, translation)."""
+    for p in test.passages:
+        yield None, p.line, p.text, p.translation
+    for q in test.questions:
+        # A question that is only options (pronunciation, stress) has no sentence.
+        if re.search(r"[A-Za-z]{2}", q.stem):
+            yield q.number, q.line, q.stem, q.translation
+
+
+def check_translations(test):
+    items = list(_items(test))
+    if items and all(translation is None for *_, translation in items):
+        return [Finding("T001", "error", f"Nothing is translated ({len(items)} items). Use "
+                        "--no-translations if that is intended.")]
+    out = []
+    used = {}
+    for number, line, english, vietnamese in items:
+        def add(code, severity, message):
+            what = "" if number is not None else "Passage: "
+            out.append(Finding(code, severity, what + message, number, line))
+
+        if vietnamese is None:
+            add("T001" if number is not None else "T005", "error", "No translation.")
+            continue
+        if not re.search(r"\w", vietnamese) or PLACEHOLDER.search(vietnamese):
+            add("T002", "error", f"The translation is a placeholder: {vietnamese!r}.")
+            continue
+        same = comparable(vietnamese) == comparable(english)
+        if same or (len(vietnamese.split()) >= 3 and not looks_vietnamese(vietnamese)):
+            add("T003", "error", "The translation is not Vietnamese, or was typed without "
+                f"Vietnamese marks: {vietnamese[:50]!r}.")
+            continue
+        if BLANK.search(vietnamese) and BLANK.search(english):
+            add("T004", "warning", "The translation still has the blank; translate it with "
+                "the answer filled in.")
+        english_words = len(re.findall(r"[A-Za-z']+", english))
+        syllables = len(vietnamese.split())
+        if english_words >= 8 and syllables < 0.5 * english_words:
+            add("T006", "warning", f"The translation has {syllables} syllables for "
+                f"{english_words} English words; part may be missing.")
+        here = set(NUMBER.findall(BLANK_NUMBER.sub("", english)))
+        there = set(NUMBER.findall(BLANK_NUMBER.sub("", vietnamese)))
+        if there and here - there:
+            missing = ", ".join(sorted(here - there))
+            add("T008", "warning", f"The number {missing} is not in the translation.")
+        key = comparable(vietnamese)
+        if len(key.split()) >= 3:
+            if key in used and used[key][1] != comparable(english):
+                other = f"question {used[key][0]}" if used[key][0] else "a passage"
+                add("T007", "warning", f"Same translation as {other}, but the English "
+                    "is different.")
+            else:
+                used.setdefault(key, (number, comparable(english)))
+    return out

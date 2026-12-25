@@ -18,4 +18,13 @@ Done and tested:
   option, an article that gives the answer away, repeated questions.
 - Keyed letters: too many or too few of one letter, long runs, repeating patterns.
 
-Next: vocabulary level and translations.
+## Milestone 3: vocabulary and translations (25 Dec 2026)
+
+Done and tested:
+- Words above the grade (grades 6-9 limit A2, 10-12 limit B1), words the list does not
+  know, allowed words from the test header or a file.
+- Translations missing, placeholder, not Vietnamese, with the blank left in, far too
+  short, copied between questions, or with a changed number.
+- Word forms checked against the separate library lemminflect (see docs/decisions.md).
+
+Next: the deliberately broken tests and what they show.

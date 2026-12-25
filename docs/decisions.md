@@ -62,3 +62,30 @@ Each entry says what was chosen and why. Dates are 2026.
   -ing choice after verbs like "start", and `--second-key` (a second person or solver who
   answers without seeing the key). The list is deliberately small: a long synonym list
   would warn on most vocabulary questions.
+
+## 25 Dec: how vocabulary is judged
+
+- **The easiest level of a word counts.** The tool does not know which meaning or part of
+  speech a sentence uses, so it takes the lowest one. It will miss a hard meaning of an
+  easy word.
+- **Word forms are handled by rules and a table of irregular forms**, not by a library, to
+  keep the tool dependency-free. The rules were checked against the separate library
+  lemminflect: of 10,393 inflected forms of listed words, 76 are not recognised (rare or
+  old plurals such as "formulae") and 2 are rated harder than their base word.
+- **"goed", "buyed", "childs" and similar are treated as unknown words**, so a slip in a
+  sentence shows up.
+- **Three levels are corrected:** "sometimes", "foot" and "finger" are B1 in the CEFR-J
+  list and are treated as A1. "cannot", "goodbye", "bye", "Mr", "Mrs", "Ms" and "etc" are
+  added. Other words that look hard for a Japanese-based list but easy in Vietnam
+  ("motorbike", "helmet", "rubbish") are left as published; use `Allow:` or `--allow`.
+- **Names are skipped** when a word has a capital in the middle of a sentence, has 's, or
+  is written with Vietnamese marks. A name that only ever starts a sentence is listed as
+  an unknown word.
+
+## 25 Dec: translations
+
+- **Only shape is checked:** present, not a placeholder, written with Vietnamese marks, no
+  blank left, not far too short, not copied from another item, numbers kept. Meaning is
+  not checked.
+- **Questions with no sentence** (pronunciation and stress items) need no translation.
+- **Options need no translation.**

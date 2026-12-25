@@ -1,5 +1,6 @@
 """The command line."""
 import argparse
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -18,6 +19,10 @@ def build_parser():
     parser.add_argument("key", nargs="?",
                         help="answer key file (leave out if the test has an ANSWER KEY part)")
     parser.add_argument("--grade", type=int, help="target school grade, 3 to 12")
+    parser.add_argument("--allow", metavar="FILE",
+                        help="words taught in class: not reported as too hard")
+    parser.add_argument("--no-translations", action="store_true",
+                        help="the test is not meant to have Vietnamese translations")
     parser.add_argument("--second-key", metavar="FILE",
                         help="answers from someone who solved the test without the key")
     parser.add_argument("--format", choices=("text", "md", "json"), default="text")
@@ -45,8 +50,13 @@ def main(argv=None):
             key_text, names["key"] = read_text(args.key), Path(args.key).name
         if args.second_key:
             second, names["second"] = read_text(args.second_key), Path(args.second_key).name
+        allow = ()
+        if args.allow:
+            allow = [w for w in re.split(r"[,\n]+", read_text(args.allow)) if w.strip()]
+            allow = [w.strip() for w in allow]
         result = check(test_text, key_text, grade=args.grade, second_key=second,
                        balance_tolerance=args.balance_tolerance,
+                       allow=allow, translations=not args.no_translations,
                        ignore=[c.strip() for c in args.ignore.split(",") if c.strip()])
     except (Unreadable, NoKey) as error:
         print(f"packcheck: {error}", file=sys.stderr)

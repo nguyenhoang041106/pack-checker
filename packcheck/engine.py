@@ -4,6 +4,8 @@ from dataclasses import dataclass
 from .checks.balance import check_balance, distribution
 from .checks.key import check_key, check_second_key
 from .checks.options import check_options
+from .checks.translation import check_translations
+from .checks.vocabulary import check_vocabulary
 from .model import SEVERITIES, Finding, Key, Test
 from .parse import parse_key, parse_test
 
@@ -29,7 +31,7 @@ def _order(finding):
 
 
 def check(test_text, key_text=None, *, grade=None, second_key=None, ignore=(),
-          balance_tolerance=0.4):
+          balance_tolerance=0.4, allow=(), translations=True):
     test = parse_test(test_text)
     findings = []
     if key_text is None:
@@ -54,6 +56,9 @@ def check(test_text, key_text=None, *, grade=None, second_key=None, ignore=(),
     findings += test.problems + key.problems + check_key(test, key)
     findings += check_options(test, keyed)
     findings += check_balance(test, keyed, balance_tolerance)
+    findings += check_vocabulary(test, allow)
+    if translations:
+        findings += check_translations(test)
     if second_key is not None:
         second = parse_key(second_key, source="second")
         findings += second.problems + check_second_key(test, key, second)
