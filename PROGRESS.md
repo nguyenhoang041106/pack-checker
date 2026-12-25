@@ -55,4 +55,14 @@ Done and tested:
   `--word-margin 1`.
 - Fixed two cases where a very long line made the tool appear to hang.
 
-Next: independent review, then the written documentation.
+## Milestone 7: documents, demo and a second set of unseen tests (25 Dec 2026)
+
+Done and tested:
+- README, `docs/how-it-works.md`, a small demo test, screenshots of real output.
+- A separate reviewer wrote 29 broken and 8 fault-free tests, then was stopped before
+  reporting. First run on them: 23 of 29 flagged; 8 of 8 fault-free tests raised something.
+- Fixed from those runs: typing without spaces, marked parts of words, ordinals, numbers
+  written two ways, answer marks left in the test, the second-solver sheet.
+- Same set afterwards (not blind): 25 of 29, 8 of 8 (5 with `--word-margin 1`).
+
+Not done: the independent code review did not finish. Not run on Windows. Not pushed.

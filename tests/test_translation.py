@@ -71,6 +71,19 @@ class Translations(unittest.TestCase):
         self.assertEqual(translation_codes(("I have never seen snow.",
                                             "Tôi chưa bao giờ thấy tuyết.")), [])
 
+    def test_a_number_spelled_in_english_and_changed_in_vietnamese(self):
+        self.assertEqual(translation_codes(("I stayed for three years.",
+                                            "Tôi đã ở đó 5 năm.")), ["T008"])
+        self.assertEqual(translation_codes(("We meet at seven on Monday.",
+                                            "Chúng tôi gặp nhau lúc 7 giờ thứ 2.")), [])
+        self.assertEqual(translation_codes(("Come at a quarter to eight.",
+                                            "Hãy đến lúc 7 giờ 45.")), [])
+
+    def test_error_finding_letters_are_not_english_words(self):
+        self.assertEqual(translation_codes((
+            "My father [is] (A) interested [on] (B) [growing] (C) [roses] (D).",
+            "Bố tôi thích trồng hồng.")), [])
+
     def test_copied_onto_two_questions(self):
         found = findings(*items(("My dog is small.", "Con chó của tôi nhỏ."),
                                 ("My cat is big.", "Con chó của tôi nhỏ.")), "T007")

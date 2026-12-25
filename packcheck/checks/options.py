@@ -51,6 +51,9 @@ CATCH_ALL = re.compile(
     r"all\s+(?:are\s+)?(?:correct|right)|no\s+correct\s+answer|cả\s+.+)$", re.I)
 BLANK = re.compile(r"_{2,}|\.{4,}|…{2,}")
 MOST_OPTIONS = 8
+NUMBERS = {word: str(n) for n, word in enumerate(
+    "zero one two three four five six seven eight nine ten eleven twelve".split())}
+MARKED = re.compile(r"^[*✓✔√]|[*✓✔√]$|\(\s*(?:correct|đúng|đáp án)\s*\)", re.I)
 
 
 def same_form(text):
@@ -58,7 +61,8 @@ def same_form(text):
     text = comparable(text)
     for pattern, full in CONTRACTIONS:
         text = re.sub(pattern, full, text)
-    return " ".join(SPELLING.get(word, word) for word in text.split())
+    words = (SPELLING.get(word, word) for word in text.split())
+    return " ".join(NUMBERS.get(word, word) for word in words)
 
 
 def _swappable(first, second):
@@ -128,6 +132,12 @@ def _check_question(q, keyed, usual, out):
         elif CATCH_ALL.match(comparable(option.text)):
             add("O006", "warning", f"Option {option.label} is {option.text!r}. It breaks "
                 "if the options are shuffled and can give the answer away.", option.line)
+
+    marked = [o for o in q.options if MARKED.search(o.text.strip())]
+    if marked and len(marked) <= len(q.options) / 2:
+        for option in marked:
+            add("O009", "error", f"Option {option.label} is marked as the answer in the "
+                f"test itself: {option.text!r}.", option.line)
 
     filled = [o for o in q.options if comparable(o.text)]
     takes_both = _word_before_blank(q.stem) in TAKES_BOTH

@@ -13,6 +13,11 @@ SUPPLEMENT = {"cannot": "A1", "goodbye": "A1", "bye": "A1", "mr": "A1", "mrs": "
               "ms": "A1", "etc": "A2", "foot": "A1", "finger": "A1",
               "sometimes": "A1"}
 
+# Ordinal numbers: the lists rate some of them B1 and leave others out.
+SUPPLEMENT.update(dict.fromkeys("""first second third fourth fifth sixth seventh eighth ninth
+tenth eleventh twelfth thirteenth fourteenth fifteenth sixteenth seventeenth eighteenth
+nineteenth twentieth thirtieth fortieth fiftieth hundredth""".split(), "A1"))
+
 # base form: irregular forms
 _IRREGULAR = """
 be am is are was were been being|have has had having|do does did done doing|

@@ -47,6 +47,7 @@ class Test:
     allow: set[str] = field(default_factory=set)
     questions: list[Question] = field(default_factory=list)
     passages: list[Passage] = field(default_factory=list)
+    headings: list[tuple[int, str]] = field(default_factory=list)  # (line, instruction)
     problems: list[Finding] = field(default_factory=list)
     embedded_key: str = ""
     embedded_key_line: int = 0

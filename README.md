@@ -65,11 +65,17 @@ Every disagreement with your key is listed.
 
 ## How well it works
 
-See [docs/catch-report.md](docs/catch-report.md). On 36 broken tests written by a
-separate agent that had not seen the code, the first run flagged 27 and missed 9, and
-raised a false alarm on 8 of 10 fault-free tests. After fixes made in response, the same
-set gives 30 flagged and 6 of 10 false alarms, but those later figures are not blind.
-Most false alarms are words one level above the grade.
+Two separate agents wrote broken tests without reading the code. Full tables are in
+[docs/catch-report.md](docs/catch-report.md).
+
+| Set | First run (the honest figure) | After fixes (not blind) |
+|---|---|---|
+| Set 1: 36 broken, 10 fault-free | 27 flagged; 8 of 10 fault-free raised an alarm | 30 flagged; 6 of 10 |
+| Set 2: 29 broken, 8 fault-free | 23 flagged; 8 of 8 raised an alarm, one of them fairly | 25 flagged; 8 of 8 |
+
+**Expect alarms on a correct test.** Most are words the list rates one level above the
+grade. On a test you write, use `--allow` for words you have taught, or
+`--word-margin 1` to turn one-level-up words into notes.
 
 ## More
 

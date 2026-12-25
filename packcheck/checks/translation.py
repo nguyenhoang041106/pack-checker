@@ -22,6 +22,16 @@ ENGLISH_NOT = re.compile(r"\b(?:not|never|no|nobody|nothing|nowhere|none|neither
 VIETNAMESE_NOT = re.compile(r"\b(?:không|chẳng|chưa|chả|đừng|chớ|cấm|khỏi)\b", re.I)
 
 
+# Numbers written as words. "one" is left out: "that one" is not a number.
+SPELLED = {word: str(n) for n, word in enumerate(
+    "two three four five six seven eight nine ten eleven twelve".split(), start=2)}
+SPELLED_WORD = re.compile(r"\b(" + "|".join(SPELLED) + r")\b", re.I)
+# Here the English number is not the number a translator writes.
+INDIRECT_NUMBER = re.compile(r"\b(?:quarter|half|hundred|thousand|million|twenty|thirty|forty|"
+                             r"fifty|sixty|seventy|eighty|ninety)\b|\bminutes? (?:past|to)\b", re.I)
+CHOICE_LETTER = re.compile(r"\([A-H]\)")
+
+
 def _sentences(text):
     text = ABBREVIATION.sub(" ", text).strip()
     return len(SENTENCE_END.findall(text))
@@ -68,7 +78,7 @@ def check_translations(test):
         if BLANK.search(vietnamese) and BLANK.search(english):
             add("T004", "warning", "The translation still has the blank; translate it with "
                 "the answer filled in.")
-        english_words = len(re.findall(r"[A-Za-z']+", english))
+        english_words = len(re.findall(r"[A-Za-z']+", CHOICE_LETTER.sub(" ", english)))
         syllables = len(vietnamese.split())
         if english_words >= 8 and syllables < 0.5 * english_words:
             add("T006", "warning", f"The translation has {syllables} syllables for "
@@ -87,6 +97,11 @@ def check_translations(test):
         if there and here - there:
             missing = ", ".join(sorted(here - there))
             add("T008", "warning", f"The number {missing} is not in the translation.")
+        spelled = {SPELLED[w.lower()] for w in SPELLED_WORD.findall(english)}
+        if spelled and there and not here and not spelled & there \
+                and not INDIRECT_NUMBER.search(english):
+            add("T008", "warning", f"The English says {', '.join(sorted(spelled))}, the "
+                f"translation says {', '.join(sorted(there))}.")
         key = comparable(vietnamese)
         if len(key.split()) >= 3:
             if key in used and used[key][1] != comparable(english):

@@ -121,6 +121,19 @@ class VocabularyCheck(unittest.TestCase):
         self.assertEqual(severity(1, "They abandon it."), ["info"])
         self.assertEqual(severity(1, "He is reluctant."), ["warning"])  # B2
 
+    def test_brackets_that_mark_part_of_a_word(self):
+        for marked in ("h[ea]d", "br(ea)d", "[ch]emistry", "play[ed]", "ch_ea_p"):
+            test = f"Grade: 10\n1. Choose.\nA. {marked}\nB. tea\n"
+            self.assertEqual([c for c in codes(test, "1. A\n") if c in ("V001", "V002")], [],
+                             marked)
+
+    def test_ordinal_numbers_are_basic(self):
+        self.assertEqual(flagged("It is the fourth, fifth, sixth or twelfth month.", grade=6), [])
+        self.assertEqual(unknown("It is the fourth, sixth, twentieth day.", grade=6), [])
+
+    def test_a_vietnamese_word_quoted_in_english_text(self):
+        self.assertEqual(unknown("My room is on tầng two, của Lan."), [])
+
     def test_hyphenated_word(self):
         self.assertEqual(flagged("It is a well-known park.") +
                          unknown("It is a well-known park."), [])

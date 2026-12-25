@@ -114,5 +114,31 @@ class ParseKeyFile(unittest.TestCase):
         self.assertEqual([f.code for f in key.problems], ["K007"])
 
 
+
+
+class SloppyTyping(unittest.TestCase):
+    """Ways a test gets typed in a hurry that are still perfectly readable."""
+
+    def test_no_space_after_the_number_or_the_letters(self):
+        test = parse_test("1.Scientists ____ new medicines.\n"
+                          "A.develop   B.develops  C.developing   D.to develop\n")
+        question = test.questions[0]
+        self.assertEqual(question.stem, "Scientists ____ new medicines.")
+        self.assertEqual([o.text for o in question.options],
+                         ["develop", "develops", "developing", "to develop"])
+
+    def test_space_before_the_dot_of_an_option(self):
+        test = parse_test("1. Pick.\nA . go\nB . went\n")
+        self.assertEqual([o.text for o in test.questions[0].options], ["go", "went"])
+
+    def test_a_decimal_number_does_not_start_a_question(self):
+        test = parse_test("1. Read this.\nA. a\nB. b\n\nPassage:\nIt costs\n1.5 million.\n")
+        self.assertEqual(len(test.questions), 1)
+
+    def test_an_initial_is_not_an_option_when_options_are_spaced(self):
+        test = parse_test("1. Who?\nA. Tom  B. Mr C.Day\n")
+        self.assertEqual([o.text for o in test.questions[0].options], ["Tom", "Mr C.Day"])
+
+
 if __name__ == "__main__":
     unittest.main()

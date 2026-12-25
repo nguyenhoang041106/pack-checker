@@ -14,7 +14,8 @@ _LOOK = "АВСЕНасеΑΒΕΗ"
 
 HEADER = re.compile(r"^(title|grade|lớp|allow)\s*:\s*(.*)$", re.I)
 QUESTION = re.compile(
-    r"^(?:(?:question|câu)\s*(\d+)\s*[.:)]?|(\d+)\s*[.:)])(?:\s+(.*))?$", re.I)
+    r"^(?:(?:question|câu)\s*(\d+)\s*[.:)]?|(\d+)\s*[.:)])"
+    r"(?:(?:\s+|(?=[^\W\d_]|[\"'(\[_]))(.*))?$", re.I)
 OPTION = re.compile(rf"^([A-H{_LOOK}])\s*[.)](?:\s*(.*))?$")
 TRANSLATION = re.compile(r"^(?:vi|dịch|tạm dịch|vietnamese)\s*:\s*(.*)$", re.I)
 PASSAGE = re.compile(r"^(?:passage|reading|đoạn văn)\s*\d*\s*:\s*(.*)$", re.I)
@@ -34,11 +35,15 @@ def split_options(line):
     tab or two spaces before it. So an initial such as 'Tom D. Lee' stays whole.
     """
     parts = []
-    label, rest, at = line[0], line[2:], 0
+    first = OPTION.match(line)
+    label, rest, at = first.group(1), first.group(2) or "", 0
+    # "A.go  B.went": if the first option has no space after its dot, the next may not.
+    tight = line[1:2] in ".)" and line[2:3].strip() != ""
+    after = r"(?=\s|$|[^\W\d_](?![.]))" if tight else r"(?=\s|$)"
     while True:
         expected = chr(ord(label.translate(LOOKALIKES)) + 1)
         lookalikes = "".join(c for c in _LOOK if c.translate(LOOKALIKES) == expected)
-        pattern = rf"(?:(?<=\s)([{expected}{lookalikes}])|(?<=\t)([A-H])|(?<=  )([A-H]))[.)](?=\s|$)"
+        pattern = rf"(?:(?<=\s)([{expected}{lookalikes}])|(?<=\t)([A-H])|(?<=  )([A-H]))[.)]{after}"
         found = re.compile(pattern).search(rest, at)
         if not found:
             parts.append((label, rest[at:].strip()))
@@ -141,6 +146,7 @@ class _Reader:
                 self.open = "translation"
         elif SECTION.match(line) or (self.open != "passage" and INSTRUCTION.match(line)):
             self.close()
+            self.test.headings.append((number, line))
         elif OPTION.match(line):
             self.add_options(line, number)
         else:

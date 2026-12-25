@@ -145,3 +145,27 @@ understanding or pronunciation data. The second-solver option is the way to find
   this. Each pattern now looks only a short way back or at one word at a time.
 - **More than 8 options on one question** is reported once, and the options are not
   compared pair by pair.
+
+## 25 Dec: the second set of unseen tests
+
+The independent reviewer was told to write its own broken tests before reading the code.
+It was stopped before it could report, so there is no review from it; its tests were left
+behind and are in `samples/review/`. The first run on them is in `blind-run-2.md`: 23 of
+29 flagged, and all 8 fault-free tests raised something (one fairly: a repeating key).
+Changed in response:
+
+- **Numbers and letters may be typed without a space** ("1.Scientists", "A.go"). For
+  options this applies only when the first option is typed that way, so that an initial
+  such as "C.Day" stays whole.
+- **Brackets or underscores inside a word** (h[ea]d) are removed before words are read.
+- **Ordinal numbers are A1.** The list left some out and rated "fifth" B1.
+- **Vietnamese words quoted in English text are not reported.** Cost: a typo that adds an
+  accent to an English word is missed.
+- **Number words:** "seven" and "7" count as the same option, and a spelled English number
+  that differs from the digits in the translation is reported.
+- **An answer mark left in the test** (*, a tick, "(correct)") is a new error, O009.
+- **The second-solver sheet keeps instructions and passage order.** It had dropped the
+  instructions, which made pronunciation items unanswerable.
+
+Left alone: a lost blank, a paraphrased translation from another question, two right
+answers and a wrong bare letter (need meaning), and words the list rates above the grade.

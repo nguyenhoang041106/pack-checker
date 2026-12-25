@@ -84,5 +84,15 @@ class Options(unittest.TestCase):
         self.assertEqual(findings(test, "1. A\n2. B\n", "Q001"), [])
 
 
+class AnswersShown(unittest.TestCase):
+    def test_a_mark_left_on_the_right_option(self):
+        for marked in ("visited*", "*visited", "visited ✓", "visited (correct)"):
+            test = f"1. We ____.\nA. visit\nB. {marked}\n"
+            self.assertIn("O009", codes(test, "1. B\n", translations=False), marked)
+
+    def test_a_number_written_two_ways(self):
+        test = "1. At ____.\nA. seven o'clock\nB. 7 o'clock\n"
+        self.assertIn("O002", codes(test, "1. A\n", translations=False))
+
 if __name__ == "__main__":
     unittest.main()

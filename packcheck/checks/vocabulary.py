@@ -14,6 +14,10 @@ WORD = re.compile(r"[^\W\d_]+(?:['\-][^\W\d_]+)*")
 NOT_WORDS = re.compile(r"/[^/\s]{1,20}/|\b(?:[ap]\.m\.|e\.g\.|i\.e\.)|"
                        r"[\[(]-?[a-z]{1,4}[\])]|(?<!\w)-[a-z]{1,4}\b", re.I)
 TOKEN = re.compile(r"\S+")
+# Brackets or underscores that mark the sounded part of a word: h[ea]d, (ch)emistry.
+INSIDE_A_WORD = re.compile(
+    r"(?<=[A-Za-z])(?:[\[(]([A-Za-z]{1,4})[\])]|_([A-Za-z]{1,4})_)|"
+    r"(?:[\[(]([A-Za-z]{1,4})[\])]|_([A-Za-z]{1,4})_)(?=[A-Za-z])")
 NOT_A_WORD_TOKEN = re.compile(r"\d|@|https?://|www\.", re.I)
 # What can come just before the first word of a sentence. Only a short stretch before each
 # word is searched, so that a very long line does not take minutes.
@@ -28,6 +32,7 @@ def words_in(text):
     """(word, is it a possible proper noun, is it at the start of a sentence)."""
     text = TOKEN.sub(lambda t: " " if NOT_A_WORD_TOKEN.search(t.group()) else t.group(),
                      text.translate(QUOTES))
+    text = INSIDE_A_WORD.sub(lambda m: next(g for g in m.groups() if g), text)
     text = NOT_WORDS.sub(" ", text)
     for found in WORD.finditer(text):
         word = found.group()
@@ -115,6 +120,8 @@ def check_vocabulary(test, allow=(), lexicon=None, key_letters=None, word_margin
             levels = [lexicon.level(p) for p in parts]
             if all(levels):
                 level = max(levels, key=LEVELS.index)
+        if level is None and not word.isascii():
+            continue  # a Vietnamese word quoted in the English
         seen.setdefault(word, [level, set()])[1].add(where)
         if not capital:
             lower_case.add(word)

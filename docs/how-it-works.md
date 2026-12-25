@@ -24,7 +24,7 @@ language model: every message comes from a rule you can read.
 |---|---|---|
 | P | The layout | Numbering gaps, stray option lines, unread Word content, look-alike letters |
 | K | The key | Every question has one answer, the letter exists, the answer text and explanation agree with the letter |
-| O, Q | Options and repeats | Identical text; the same words written two ways; a short list of interchangeable words |
+| O, Q | Options and repeats | Identical text; the same words or numbers written two ways; a short list of interchangeable words; an answer mark left in the test |
 | B | Spread of answers | Counts per letter, runs of four, repeating patterns |
 | V | Vocabulary | Each word is reduced to its dictionary form and looked up in a list with a CEFR level |
 | T | Translations | Present, written with Vietnamese marks, not far shorter, numbers and "not" kept |
@@ -70,8 +70,10 @@ and then the checker needs its own checker.
 **How do you know it works?**
 Two ways. Unit tests show each rule does what it was written to do. A second set of
 broken tests was written by a separate agent that had not seen the code; its first run is
-saved unchanged (27 of 36 flagged, 8 of 10 clean tests with a false alarm). That set is
-small and machine-written, so it is a rough indication and not a measured accuracy.
+saved unchanged (27 of 36 flagged, 8 of 10 clean tests with a false alarm). Another
+agent wrote a second set later: 23 of 29 flagged, and every one of 8 clean tests raised
+something, one of them fairly. Both sets are small and machine-written, so they are a
+rough indication and not a measured accuracy.
 
 **Why report that figure instead of the better one?**
 Once the code has been changed because of a test, that test can no longer show how the
@@ -86,6 +88,11 @@ it.
 **What happens with a file it cannot understand?**
 It stops with a message and exit code 2 if the file cannot be read, and reports each line
 it cannot place. It does not call unread text clean.
+
+**What did outside tests find that your own did not?**
+Ordinary sloppy typing: "1.Scientists" with no space was not read as a question, and
+"h[ea]d" was read as two words. Tests written by the author of a parser tend to be typed
+the way the parser expects.
 
 **Was there a serious bug?**
 Random input showed that one very long line kept the program busy for more than a minute:
