@@ -44,3 +44,21 @@ Each entry says what was chosen and why. Dates are 2026.
 - Author and committer are `Nguyễn Hoàng` with the GitHub noreply address. Commit signing
   is turned off in this repository because the build machine would have signed with a key
   that is not the owner's.
+
+## 25 Dec: answer distribution
+
+- **A letter may be 40% away from an even share** (6 to 14 of 40, 1 to 5 of 12), rounded
+  outwards. `--balance-tolerance` changes it. A plain rule was chosen over a statistical
+  test because a teacher can check it by counting.
+- **Not judged under 12 questions.** A short key is uneven by chance.
+- **Four or more of the same letter in a row** is flagged, as is a repeating pattern over
+  8 or more answers. A truly random key would sometimes do the first; test writers
+  normally avoid it because students notice.
+
+## 25 Dec: ambiguous options
+
+- The tool cannot read for meaning, so "two answers may be right" comes from a short list
+  of interchangeable words (modals, relative pronouns, a few synonyms), the infinitive or
+  -ing choice after verbs like "start", and `--second-key` (a second person or solver who
+  answers without seeing the key). The list is deliberately small: a long synonym list
+  would warn on most vocabulary questions.

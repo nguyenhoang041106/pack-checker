@@ -1,7 +1,9 @@
 """Run every check and collect the findings."""
 from dataclasses import dataclass
 
+from .checks.balance import check_balance, distribution
 from .checks.key import check_key, check_second_key
+from .checks.options import check_options
 from .model import SEVERITIES, Finding, Key, Test
 from .parse import parse_key, parse_test
 
@@ -11,6 +13,7 @@ class Report:
     test: Test
     key: Key
     findings: list[Finding]
+    letters: dict[str, int]
 
     def count(self, severity):
         return sum(f.severity == severity for f in self.findings)
@@ -25,7 +28,8 @@ def _order(finding):
             finding.line or 0)
 
 
-def check(test_text, key_text=None, *, grade=None, second_key=None, ignore=()):
+def check(test_text, key_text=None, *, grade=None, second_key=None, ignore=(),
+          balance_tolerance=0.4):
     test = parse_test(test_text)
     findings = []
     if key_text is None:
@@ -42,11 +46,18 @@ def check(test_text, key_text=None, *, grade=None, second_key=None, ignore=()):
     if grade is not None:
         test.grade = grade
 
+    keyed = {}
+    for entry in key.entries:
+        if entry.letter:
+            keyed.setdefault(entry.number, entry.letter)
+
     findings += test.problems + key.problems + check_key(test, key)
+    findings += check_options(test, keyed)
+    findings += check_balance(test, keyed, balance_tolerance)
     if second_key is not None:
         second = parse_key(second_key, source="second")
         findings += second.problems + check_second_key(test, key, second)
 
     ignored = {code.upper() for code in ignore}
     findings = sorted((f for f in findings if f.code not in ignored), key=_order)
-    return Report(test, key, findings)
+    return Report(test, key, findings, distribution(test, keyed))

@@ -24,6 +24,8 @@ def build_parser():
     parser.add_argument("--strict", action="store_true", help="exit 1 on warnings too")
     parser.add_argument("--ignore", metavar="CODES", default="",
                         help="comma-separated codes to leave out, for example V002,B003")
+    parser.add_argument("--balance-tolerance", type=float, default=0.4, metavar="T",
+                        help="how far a letter may be from an even share (default 0.4)")
     parser.add_argument("--width", type=int, help="wrap text output at this many columns")
     parser.add_argument("--version", action="version", version=f"packcheck {__version__}")
     return parser
@@ -44,6 +46,7 @@ def main(argv=None):
         if args.second_key:
             second, names["second"] = read_text(args.second_key), Path(args.second_key).name
         result = check(test_text, key_text, grade=args.grade, second_key=second,
+                       balance_tolerance=args.balance_tolerance,
                        ignore=[c.strip() for c in args.ignore.split(",") if c.strip()])
     except (Unreadable, NoKey) as error:
         print(f"packcheck: {error}", file=sys.stderr)

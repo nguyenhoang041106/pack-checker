@@ -36,6 +36,9 @@ def as_text(report, names, width=80):
         info.insert(0, f"grade {report.test.grade}")
     lines = _wrap(f"packcheck: {names['test']}", width, "")
     lines += _wrap(", ".join(info), width, "")
+    if report.letters:
+        shares = ", ".join(f"{k} {v}" for k, v in report.letters.items())
+        lines += _wrap(f"Keyed answers: {shares}", width, "")
     for severity in SEVERITIES:
         found = [f for f in report.findings if f.severity == severity]
         if not found:
@@ -80,6 +83,7 @@ def as_json(report, names):
         "files": names,
         "grade": report.test.grade,
         "questions": len(report.test.questions),
+        "keyed_letters": report.letters,
         "summary": {f"{s}s": report.count(s) for s in SEVERITIES},
         "findings": [
             {"code": f.code, "severity": f.severity, "question": f.question,
