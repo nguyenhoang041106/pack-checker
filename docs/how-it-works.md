@@ -59,6 +59,9 @@ finds them. Old `.doc` files and PDF are refused: save them as `.docx`.
 
 ## Questions an interviewer may ask
 
+The answers are short on purpose. Read the code behind each one before using it, so that
+follow-up questions can be answered too.
+
 **Why rules and not a language model?**
 The same input gives the same output, each message can be traced to one rule, and it
 costs nothing to run. A model could judge meaning, but it can also be confidently wrong,
@@ -71,8 +74,8 @@ saved unchanged (27 of 36 flagged, 8 of 10 clean tests with a false alarm). That
 small and machine-written, so it is a rough indication and not a measured accuracy.
 
 **Why report that figure instead of the better one?**
-Once I changed the code because of a test, that test can no longer show how the code
-behaves on something new.
+Once the code has been changed because of a test, that test can no longer show how the
+code behaves on something new.
 
 **What was the hardest part?**
 The balance between missing a fault and crying wolf. A vocabulary list from another
@@ -84,7 +87,7 @@ it.
 It stops with a message and exit code 2 if the file cannot be read, and reports each line
 it cannot place. It does not call unread text clean.
 
-**Tell me about a bug you found.**
+**Was there a serious bug?**
 Random input showed that one very long line kept the program busy for more than a minute:
 a text pattern was retrying from every character. Making each pattern look at one word,
 or a short stretch, fixed it, and there is a test with a time limit.

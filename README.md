@@ -32,7 +32,7 @@ ERRORS (3)
 WARNINGS (2)
   Q7   O005  Options A and B ('must' and 'have to') may both be correct.
              (test.txt line 32)
-  Q9   V001  'magnificent' is B2, above grade 8 (limit A2): question 9.
+  Q9   V001  'magnificent' is B1, above grade 8 (limit A2): question 9.
 
 Result: 3 errors, 2 warnings, 0 notes
 Rules only: a clean result does not mean the answers are right.
