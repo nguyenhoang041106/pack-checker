@@ -43,4 +43,16 @@ Done and tested:
 - `--blind-sheet` prints the test with no key and no translations, for a second solver;
   `--second-key` compares their answers. `--show-text` shows what was read.
 
-Next: the blind evaluation set, then an independent review.
+
+## Milestone 6: the blind set and what it showed (25 Dec 2026)
+
+Done and tested:
+- 36 broken and 10 fault-free tests written by a separate agent. First run, unchanged
+  code: 27 of 36 flagged, 8 of 10 fault-free tests raised a false alarm.
+- Fixed false alarms from pronunciation items, listed phrases, compounds and word-form
+  options; added longer key patterns, a missing-sentence check and a lost-negation check.
+  Same set afterwards (no longer blind): 30 of 36, 6 of 10, or 2 of 10 with
+  `--word-margin 1`.
+- Fixed two cases where a very long line made the tool appear to hang.
+
+Next: independent review, then the written documentation.

@@ -21,9 +21,9 @@ FAMILIES = {"options": "OQ", "ambiguous": "O", "key": "KP", "distribution": "B",
             "vocabulary": "V", "translation": "T"}
 
 
-def run(folder):
+def run(folder, **options):
     report = check((folder / "test.txt").read_text(encoding="utf-8"),
-                   (folder / "key.txt").read_text(encoding="utf-8"))
+                   (folder / "key.txt").read_text(encoding="utf-8"), **options)
     loud = [f for f in report.findings if f.severity != "info"]
     quiet = [f for f in report.findings if f.severity == "info"]
     return loud, quiet
@@ -33,9 +33,9 @@ def _at(finding, question):
     return question is None or finding.question is None or finding.question == question
 
 
-def judge(folder):
+def judge(folder, **options):
     """One result row for one case."""
-    loud, quiet = run(folder)
+    loud, quiet = run(folder, **options)
     for name in ("expected.json", "truth.json"):
         if (folder / name).exists():
             truth = json.loads((folder / name).read_text(encoding="utf-8"))
@@ -65,8 +65,8 @@ def judge(folder):
             "extra": [f"{f.code} Q{f.question}" for f in loud if f not in hits]}
 
 
-def cases(folder):
-    return [judge(p.parent) for p in sorted(folder.glob("**/test.txt"))]
+def cases(folder, **options):
+    return [judge(p.parent, **options) for p in sorted(folder.glob("**/test.txt"))]
 
 
 def table(rows):
@@ -102,10 +102,19 @@ def blind_set():
     rows = cases(folder / "cases")
     clean = cases(folder / "clean")
     alarms = sum(bool(r["extra"]) for r in clean)
+    loose = cases(folder / "cases", word_margin=1)
+    loose_clean = cases(folder / "clean", word_margin=1)
+    loose_alarms = sum(bool(r["extra"]) for r in loose_clean)
     lines = ["## Broken tests written without seeing the tool", "",
              "Written by a separate agent that was given only the file format and a one "
              "sentence description of the tool.", "",
-             f"### All broken cases: {tally(rows)}", "", "| Category | Result |", "|---|---|"]
+             "**These numbers are no longer blind.** The checker was changed after its first "
+             "run on this set, so they are higher than what to expect on a new test. The "
+             "first run, on unchanged code, is kept in [blind-run-1.md](blind-run-1.md).", "",
+             f"### All broken cases: {tally(rows)}", "",
+             f"With `--word-margin 1` (words one level above the grade become notes): "
+             f"{tally(loose)}; {loose_alarms} of {len(loose_clean)} clean tests raise an error "
+             "or warning.", "", "| Category | Result |", "|---|---|"]
     for category in FAMILIES:
         lines.append(f"| {category} | {tally([r for r in rows if r['kind'] == category])} |")
     lines += ["", *table(rows), "",

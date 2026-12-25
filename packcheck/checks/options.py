@@ -50,6 +50,7 @@ CATCH_ALL = re.compile(
     r"(?:both\s+)?[a-d]\s*(?:and|&|or)\s*[a-d](?:\s+are\s+(?:correct|right))?|"
     r"all\s+(?:are\s+)?(?:correct|right)|no\s+correct\s+answer|cả\s+.+)$", re.I)
 BLANK = re.compile(r"_{2,}|\.{4,}|…{2,}")
+MOST_OPTIONS = 8
 
 
 def same_form(text):
@@ -87,7 +88,7 @@ def _infinitive_and_ing(first, second):
 
 
 def _word_before_blank(stem):
-    found = re.search(r"([A-Za-z']+)\s*(?:_{2,}|\.{4,}|…{2,})", stem)
+    found = re.search(r"(?<![A-Za-z'])([A-Za-z']+)\s*(?:_{2,}|\.{4,}|…{2,})", stem)
     return found.group(1).casefold() if found else ""
 
 
@@ -115,6 +116,11 @@ def _check_question(q, keyed, usual, out):
             f"{', '.join(expected)}.")
     elif len(labels) < usual:
         add("O004", "warning", f"{len(labels)} options, but most questions have {usual}.")
+
+    if len(labels) > MOST_OPTIONS:
+        # Almost certainly lines from somewhere else; comparing every pair would be noise.
+        add("O004", "error", f"{len(labels)} options. Is a question number missing?")
+        return
 
     for option in q.options:
         if not comparable(option.text):

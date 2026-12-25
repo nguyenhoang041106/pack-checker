@@ -34,18 +34,18 @@ def split_options(line):
     tab or two spaces before it. So an initial such as 'Tom D. Lee' stays whole.
     """
     parts = []
-    label, rest = line[0], line[2:]
+    label, rest, at = line[0], line[2:], 0
     while True:
         expected = chr(ord(label.translate(LOOKALIKES)) + 1)
         lookalikes = "".join(c for c in _LOOK if c.translate(LOOKALIKES) == expected)
         pattern = rf"(?:(?<=\s)([{expected}{lookalikes}])|(?<=\t)([A-H])|(?<=  )([A-H]))[.)](?=\s|$)"
-        found = re.search(pattern, rest)
+        found = re.compile(pattern).search(rest, at)
         if not found:
-            parts.append((label, rest.strip()))
+            parts.append((label, rest[at:].strip()))
             return parts
-        parts.append((label, rest[:found.start()].strip()))
+        parts.append((label, rest[at:found.start()].strip()))
         label = found.group(found.lastindex)
-        rest = rest[found.end():]
+        at = found.end()
 
 
 class _Reader:

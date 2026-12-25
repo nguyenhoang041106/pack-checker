@@ -126,6 +126,22 @@ class Lexicon:
                 by_pos = self.words.setdefault(spelling.strip().casefold(), {})
                 by_pos[pos] = min(rank, by_pos.get(pos, rank))
 
+        # 'according' and 'ought' are listed only inside 'according to' and 'ought to'.
+        phrases = [(w, levels) for w, levels in self.words.items() if " " in w]
+        alone = set(self.words)
+        for phrase, levels in phrases:
+            for part in phrase.split():
+                if part not in alone:
+                    by_pos = self.words.setdefault(part, {})
+                    for pos, rank in levels.items():
+                        by_pos[pos] = min(rank, by_pos.get(pos, rank))
+
+    def compound(self, word):
+        """True for a word made of two easy nouns, such as 'bedtime'."""
+        def noun(part):
+            return self.words.get(part, {}).get("noun", len(LEVELS)) <= LEVELS.index("A2")
+        return any(noun(word[:i]) and noun(word[i:]) for i in range(3, len(word) - 2))
+
     def level(self, word):
         """The easiest level of the word or of a form it can come from, or None."""
         word = word.casefold()

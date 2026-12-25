@@ -124,6 +124,13 @@ class CommandLine(unittest.TestCase):
         done = self.run_tool(test, key, "--second-key", self.file("s.txt", "1. B\n2. A\n"))
         self.assertIn("K008", done.stdout)
 
+    def test_word_margin(self):
+        test = self.file("t.txt", "Grade: 8\n1. They abandon it.\nA. yes\nB. no\n")
+        key = self.file("k.txt", "1. A\n")
+        strict = self.run_tool(test, key, "--no-translations", "--strict")
+        easy = self.run_tool(test, key, "--no-translations", "--strict", "--word-margin", "1")
+        self.assertEqual((strict.returncode, easy.returncode), (1, 0), easy.stdout)
+
     def test_allow_file(self):
         test = self.file("t.txt", "Grade: 6\n1. A meticulous cat.\nA. a\nB. b\nVI: Một con mèo kỹ tính.\n")
         key = self.file("k.txt", "1. A\n")

@@ -51,6 +51,10 @@ class Distribution(unittest.TestCase):
         self.assertEqual(balance("ABCDABCDABCD"), ["B004"])
         self.assertEqual(balance("BDBDBDBDACCA"), ["B004"])
 
+    def test_longer_patterns(self):
+        self.assertEqual(balance("ABCDCBABCDCB"), ["B004"])  # zigzag
+        self.assertEqual(balance("BDACADBDACADCB"), ["B004"])
+
     def test_tolerance_can_be_changed(self):
         self.assertIn("B001", balance("BDBABBCBDACA", balance_tolerance=0.2))
         self.assertNotIn("B001", balance("BDBABBCBDACA"))

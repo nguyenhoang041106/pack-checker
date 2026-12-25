@@ -27,8 +27,8 @@ Written by the same author as the checks, so a high catch rate here only shows t
 | 15-letter-and-words-disagree | Options were reordered but the key was not. | caught | K005 | - |
 | 16-explanation-disagrees | Q8 explanation names another letter. | caught | K006 | - |
 | 17-lookalike-letter | Q2 key uses a Cyrillic A. | caught | P005 | - |
-| 18-one-letter-too-often | B is the answer 6 times in 12. | caught | B001 | - |
-| 19-a-letter-never-used | D is never the answer. | caught | B002 | - |
+| 18-one-letter-too-often | B is the answer 6 times in 12. | caught | B001 | B004 Q1 |
+| 19-a-letter-never-used | D is never the answer. | caught | B002 | B004 Q1 |
 | 20-four-in-a-row | Four C answers in a row. | caught | B003 | - |
 | 21-abcd-cycle | The key runs ABCDABCD. | caught | B004 | - |
 | 22-hard-word-in-question | 'commute' is far above grade 8. | caught | V001 | - |
@@ -40,7 +40,7 @@ Written by the same author as the checks, so a high catch rate here only shows t
 | 28-placeholder | Q6 translation says TODO. | caught | T002 | - |
 | 29-no-diacritics | Q7 typed without Vietnamese marks. | caught | T003 | - |
 | 30-blank-left-in | Q1 translation keeps the blank. | caught | T004 | - |
-| 31-half-translated | The passage translation stops after one sentence. | caught | T006 | - |
+| 31-half-translated | The passage translation stops after one sentence. | caught | T006 | T009 QNone |
 | 32-pasted-twice | Q12 has Q11's translation. | caught | T007 | - |
 | 33-wrong-year | 2019 became 2018 in the translation. | caught | T008 | - |
 
@@ -56,3 +56,76 @@ Written by the same author as the checks, so a high catch rate here only shows t
 | 39-real-word-typo | 'form' for 'from' in an option. | MISSED | - | - |
 | 40-answer-in-the-question | Q9's own wording contains its answer. | MISSED | - | - |
 | 41-grammar-above-grade | Inverted conditional is not grade 8 grammar. | MISSED | - | - |
+
+## Broken tests written without seeing the tool
+
+Written by a separate agent that was given only the file format and a one sentence description of the tool.
+
+**These numbers are no longer blind.** The checker was changed after its first run on this set, so they are higher than what to expect on a new test. The first run, on unchanged code, is kept in [blind-run-1.md](blind-run-1.md).
+
+### All broken cases: 30 of 36 caught, 0 only noted, 6 missed
+
+With `--word-margin 1` (words one level above the grade become notes): 29 of 36 caught, 1 only noted, 6 missed; 2 of 10 clean tests raise an error or warning.
+
+| Category | Result |
+|---|---|
+| options | 6 of 6 caught, 0 only noted, 0 missed |
+| ambiguous | 2 of 6 caught, 0 only noted, 4 missed |
+| key | 4 of 6 caught, 0 only noted, 2 missed |
+| distribution | 6 of 6 caught, 0 only noted, 0 missed |
+| vocabulary | 6 of 6 caught, 0 only noted, 0 missed |
+| translation | 6 of 6 caught, 0 only noted, 0 missed |
+
+| Case | What is broken | Result | Codes | Other alarms |
+|---|---|---|---|---|
+| 01 | Question 1 lists the distractor 'go' twice (two identical options). | caught | O001 | - |
+| 02 | In question 1 both 'likes' and 'enjoys' correctly complete 'She ____ reading books'. | caught | O005 | - |
+| 03 | The key for question 3 gives letter A but the answer text 'has lived', which is option C (letter and text disagree). | caught | K005 | - |
+| 04 | Seven of the twelve keyed answers are B. | caught | B001 | V001 Q6 |
+| 05 | Question 2 uses 'reluctant', far above grade 6. | caught | V001 | - |
+| 06 | Question 3 has no Vietnamese translation. | caught | T001 | - |
+| 07 | Question 2 has 'although' and 'Although' as two separate options (same word, only capitalisation differs). | caught | O001 | V001 Q5 |
+| 08 | In question 2 both 'who' and 'that' are correct relative pronouns. | caught | O005 | - |
+| 09 | The key has no answer for question 4. | caught | K001 | V001 Q4, V001 Q4 |
+| 10 | Option D is never the keyed answer in twelve four-option questions. | caught | B002 | V001 Q1, V001 Q2, V001 Q5, V001 Q5, V001 Q6, V001 Q7, V001 Q9, V001 Q9, V001 Q9 |
+| 11 | Question 1 offers 'meticulous' as an option, far above grade 7. | caught | V001 | V001 Q2, V001 Q2, V001 Q3, V001 Q5 |
+| 12 | The Vietnamese translation of question 2 is typed without diacritics. | caught | T003 | V001 Q1, V001 Q1, V001 Q1, V001 Q3, V001 Q5 |
+| 13 | In question 3 the options 'doesn't have to' and 'does not have to' are the same answer written two ways. | caught | O002 | - |
+| 14 | In question 3 both 'going' and 'that we go' correctly follow 'suggested'. | MISSED | - | V001 Q2 |
+| 15 | Question 4 is keyed to 'watch' although the correct form is 'watches' (wrong letter). | MISSED | - | V001 Q6, V001 Q6, V001 Q6 |
+| 16 | Questions 4 to 7 are all keyed C (four identical letters in a row). | caught | B003 | - |
+| 17 | The reading passage uses 'ubiquitous', far above grade 8. | caught | V001, V002 | - |
+| 18 | The Vietnamese translation of question 4 still contains the blank instead of the answer. | caught | T004 | - |
+| 19 | Question 2 labels two options 'B' and has no option C. | caught | O004 | V001 Q3, V001 Q4 |
+| 20 | In question 2 both 'when' and 'as soon as' correctly complete the sentence. | MISSED | - | V002 Q1 |
+| 21 | The key numbers two lines '4' (the second should be '5'), so question 4 has two answers and question 5 has none. | caught | K001 | K003 Q4 |
+| 22 | The twelve keyed answers repeat the pattern A B C D three times. | caught | B004 | V001 Q3, V001 Q6 |
+| 23 | Question 3 uses 'exacerbate', far above grade 9. | caught | V002 | V001 Q1, V001 Q5, V001 Q5, V001 Q5 |
+| 24 | Question 3 carries the translation of question 2 (copy-paste error). | caught | T007 | - |
+| 25 | Option C of question 4 is empty. | caught | O003 | - |
+| 26 | Question 2 has two options supported by the passage: the members clean the park and plant young trees. | MISSED | - | - |
+| 27 | The key gives 'E' for question 3, which has only options A to D. | caught | K004 | - |
+| 28 | Six of the twelve keyed answers are C while A, B and D appear only twice each. | caught | B001 | V001 Q1, V001 Q11 |
+| 29 | Question 4 uses 'consequently', above grade 6. | caught | V001 | - |
+| 30 | The passage translation leaves out its third sentence (about the library closing on Monday). | caught | T009 | - |
+| 31 | In question 3 'organise' and 'organize' are the same word in British and American spelling. | caught | O002 | V001 Q1, V001 Q4 |
+| 32 | In question 2 both 'meat' /i:/ and 'great' /ei/ differ from the /e/ words, so there are two odd ones out. | MISSED | - | - |
+| 33 | Question 2 is keyed 'By bus', but the passage says Hoa walks to school. | MISSED | - | - |
+| 34 | The keyed letters follow a zigzag pattern A B C D C B A B C D C B. | caught | B004 | - |
+| 35 | Question 2 offers 'obfuscate' as an option, far above grade 10. | caught | V002 | V001 Q5, V001 Q5 |
+| 36 | The translation of question 3 drops the negation, saying visitors must take photos instead of must not. | caught | T010 | - |
+
+### Clean tests: 6 of 10 raised an error or warning
+
+| Case | Alarms |
+|---|---|
+| 01 | V001 Q6, V001 Q6 |
+| 02 | V001 Q1, V001 Q2, V001 Q5 |
+| 03 | V001 Q2, V001 Q3 |
+| 04 | - |
+| 05 | - |
+| 06 | - |
+| 07 | V001 Q2, V001 Q3, V001 Q4, V002 Q4 |
+| 08 | V001 Q5 |
+| 09 | - |
+| 10 | V001 Q1, V001 Q2, V001 Q5, V001 Q5, V001 Q5, V001 Q6, V001 Q6 |

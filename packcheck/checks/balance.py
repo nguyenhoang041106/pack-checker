@@ -7,6 +7,9 @@ from ..model import Finding
 MIN_FOR_SHARES = 12
 LONGEST_RUN = 3
 MIN_CYCLE_SPAN = 8
+# A block with a repeated letter, such as ABCDCB, turns up by chance more easily, so it
+# has to run for longer before it is reported.
+MIN_UNEVEN_SPAN = 12
 
 
 def answers(test, key_letters):
@@ -63,7 +66,7 @@ def check_balance(test, key_letters, tolerance=0.4):
                     f"questions {numbers[start]} to {numbers[i - 1]}.", numbers[start])
             start = i
 
-    for period in (2, 3, 4):
+    for period in (2, 3, 4, 5, 6):
         found = _cycle(letters, period)
         if found:
             first, end = found
@@ -80,7 +83,11 @@ def _cycle(letters, period):
         if i == len(letters) or letters[i] != letters[i - period]:
             block = letters[start:start + period]
             # AAAA and ABAB inside a period-4 search are reported by the smaller rules
-            if i - start >= MIN_CYCLE_SPAN and len(set(block)) == len(block):
+            repeats = any(block == block[:p] * (period // p)
+                          for p in range(1, period) if period % p == 0)
+            even = len(set(block)) == len(block) and period <= 4
+            needed = max(MIN_CYCLE_SPAN if even else MIN_UNEVEN_SPAN, 2 * period)
+            if i - start >= needed and not repeats:
                 return start, i
             start = i - period + 1
     return None

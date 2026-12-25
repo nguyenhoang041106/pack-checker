@@ -96,6 +96,31 @@ class VocabularyCheck(unittest.TestCase):
         self.assertEqual(severity("We study biodiversity."), ["warning"])
         self.assertEqual(severity("Quyen sings."), ["info"])
 
+    def test_letter_groups_in_pronunciation_items_are_not_words(self):
+        test = ("Grade: 9\n1. The ending (-ed) or the letters (oo):\nA. looked\nB. washed\n")
+        self.assertEqual([c for c in codes(test, "1. A\n") if c in ("V001", "V002")], [])
+
+    def test_words_that_only_appear_inside_a_listed_phrase(self):
+        sentence = "According to him, we ought to go."
+        self.assertEqual(unknown(sentence, grade=12), [])
+
+    def test_made_up_word_forms_among_the_options_are_only_notes(self):
+        test = ("Grade: 12\n1. They are ____.\nA. careful\nB. carefulness\n"
+                "C. carefy\nD. careless\n")
+        found = findings(test, "1. A\n", "V002")
+        self.assertEqual({f.severity for f in found}, {"info"})
+
+    def test_a_word_made_of_two_easy_words_is_only_a_note(self):
+        found = findings(*paper("It is bedtime."), "V002")
+        self.assertEqual([f.severity for f in found], ["info"])
+
+    def test_one_level_above_can_be_made_a_note(self):
+        severity = lambda margin, s: [f.severity for f in findings(*paper(s), "V001",
+                                                                   word_margin=margin)]
+        self.assertEqual(severity(0, "They abandon it."), ["warning"])  # B1, limit A2
+        self.assertEqual(severity(1, "They abandon it."), ["info"])
+        self.assertEqual(severity(1, "He is reluctant."), ["warning"])  # B2
+
     def test_hyphenated_word(self):
         self.assertEqual(flagged("It is a well-known park.") +
                          unknown("It is a well-known park."), [])

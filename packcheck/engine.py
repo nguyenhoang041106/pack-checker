@@ -32,7 +32,7 @@ def _order(finding):
 
 def check(test_text, key_text=None, *, grade=None, second_key=None, ignore=(),
           balance_tolerance=0.4, allow=(), translations=True,
-          notes=()):
+          notes=(), word_margin=0):
     test = parse_test(test_text)
     findings = list(notes)  # problems met while reading the files
     if key_text is None:
@@ -57,7 +57,8 @@ def check(test_text, key_text=None, *, grade=None, second_key=None, ignore=(),
     findings += test.problems + key.problems + check_key(test, key)
     findings += check_options(test, keyed)
     findings += check_balance(test, keyed, balance_tolerance)
-    findings += check_vocabulary(test, allow)
+    findings += check_vocabulary(test, allow, key_letters=keyed,
+                                 word_margin=word_margin)
     if translations:
         findings += check_translations(test)
     if second_key is not None:

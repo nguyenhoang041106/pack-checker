@@ -109,3 +109,39 @@ Each entry says what was chosen and why. Dates are 2026.
 - **Blind sheet and second key.** The defects rules cannot see (a wrong key, two right
   answers, no right answer) are exactly what a second solver finds. The sheet leaves out
   translations because they are written with the answers filled in.
+
+## 25 Dec: changes made after the first blind run
+
+The first run on the separate set is in `blind-run-1.md`: 27 of 36 flagged, and 8 of 10
+fault-free tests raised an error or warning, all from the word-level checks. Everything
+below was changed after seeing those results, so later numbers on that set are not blind.
+
+- **Letter groups such as (-ed) and (oo) are not checked as words.**
+- **A word listed only inside a phrase** ("according to", "ought to") takes the phrase's
+  level.
+- **Two easy nouns written as one** ("bedtime") is a note. Cost: a missing space between
+  two such words is also only a note.
+- **An unknown word used only as a wrong option, beside another form of the same word,**
+  is a note: word-form questions offer forms that do not exist. Cost: a typo in such an
+  option is only a note.
+- **`--word-margin` was added, and its default stays 0.** With 1, the blind set's
+  fault-free alarms drop from 6 to 2 of 10, but one planted hard word becomes only a
+  note. The default stays strict because a missed word goes to students, while an extra
+  line costs the teacher a few seconds.
+- **Longer key patterns** (period up to 6, such as ABCDCB) are reported when they run for
+  12 or more answers. In 100,000 random keys of 40 answers, some pattern was reported in
+  3.0% (2.3% with the old rule).
+- **Two translation checks were added:** a passage with fewer sentences and few words in
+  Vietnamese, and an English "not" or "never" with no Vietnamese negative word.
+
+Still missed on that set, and left so: two correct answers that need the meaning of the
+sentence or the passage, a key that contradicts the passage, two odd sounds in a
+pronunciation item, and a letters-only key that points at the wrong form. All need
+understanding or pronunciation data. The second-solver option is the way to find them.
+
+## 25 Dec: damaged input
+
+- **Very long lines made two patterns take over a minute.** Random input testing found
+  this. Each pattern now looks only a short way back or at one word at a time.
+- **More than 8 options on one question** is reported once, and the options are not
+  compared pair by pair.

@@ -24,6 +24,9 @@ def build_parser():
     parser.add_argument("--grade", type=int, help="target school grade, 3 to 12")
     parser.add_argument("--allow", metavar="FILE",
                         help="words taught in class: not reported as too hard")
+    parser.add_argument("--word-margin", type=int, default=0, choices=(0, 1, 2),
+                        help="show words this many levels above the grade as notes, not "
+                        "warnings (default 0)")
     parser.add_argument("--no-translations", action="store_true",
                         help="the test is not meant to have Vietnamese translations")
     parser.add_argument("--second-key", metavar="FILE",
@@ -74,6 +77,7 @@ def main(argv=None):
             allow = [w.strip() for w in allow]
         result = check(test_text, key_text, grade=args.grade, second_key=second,
                        balance_tolerance=args.balance_tolerance,
+                       word_margin=args.word_margin,
                        allow=allow, translations=not args.no_translations,
                        notes=notes,
                        ignore=[c.strip() for c in args.ignore.split(",") if c.strip()])

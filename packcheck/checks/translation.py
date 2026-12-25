@@ -12,6 +12,19 @@ PLACEHOLDER = re.compile(r"(?i)\b(?:todo|tbd|fixme|xxx+)\b|chưa\s+dịch|dịch
 BLANK = re.compile(r"_{2,}|\.{4,}|…{2,}|\(\d+\)\s*_+")
 NUMBER = re.compile(r"\d+")
 BLANK_NUMBER = re.compile(r"\(\d+\)")
+ABBREVIATION = re.compile(r"\b(?:Mr|Mrs|Ms|Dr|St|a\.m|p\.m|e\.g|i\.e)\.", re.I)
+SENTENCE_END = re.compile(r"[.!?…]+(?=\s|[\"')\]]|$)")
+# Suggestions and question tags are often translated without a 'not'.
+NOT_REALLY_NEGATIVE = re.compile(
+    r"\bwhy (?:don't|doesn't|not)\b|\bnot until\b|\bno sooner\b|,\s*\w+n't \w+\s*\?", re.I)
+ENGLISH_NOT = re.compile(r"\b(?:not|never|no|nobody|nothing|nowhere|none|neither|nor|cannot)\b|"
+                         r"n't\b", re.I)
+VIETNAMESE_NOT = re.compile(r"\b(?:không|chẳng|chưa|chả|đừng|chớ|cấm|khỏi)\b", re.I)
+
+
+def _sentences(text):
+    text = ABBREVIATION.sub(" ", text).strip()
+    return len(SENTENCE_END.findall(text))
 
 
 def looks_vietnamese(text):
@@ -60,6 +73,15 @@ def check_translations(test):
         if english_words >= 8 and syllables < 0.5 * english_words:
             add("T006", "warning", f"The translation has {syllables} syllables for "
                 f"{english_words} English words; part may be missing.")
+        if number is None and _sentences(vietnamese) < _sentences(english) \
+                and syllables < 1.2 * english_words:
+            add("T009", "warning", f"The translation has {_sentences(vietnamese)} "
+                f"sentences for {_sentences(english)} in English; one may be missing.")
+        negative = NOT_REALLY_NEGATIVE.sub(" ", english.replace("’", "'"))
+        if ENGLISH_NOT.search(negative) and not VIETNAMESE_NOT.search(
+                unicodedata.normalize("NFC", vietnamese)):
+            add("T010", "warning", "The English says 'not' or 'never', but the translation "
+                "has no Vietnamese word for it.")
         here = set(NUMBER.findall(BLANK_NUMBER.sub("", english)))
         there = set(NUMBER.findall(BLANK_NUMBER.sub("", vietnamese)))
         if there and here - there:

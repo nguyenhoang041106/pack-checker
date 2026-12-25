@@ -55,6 +55,22 @@ class Translations(unittest.TestCase):
         long = "My grandfather usually walks in the small park near our house every evening."
         self.assertEqual(translation_codes((long, "Ông tôi đi bộ.")), ["T006"])
 
+    def test_a_sentence_of_the_passage_left_out(self):
+        passage = ("Passage:\nWe have a new library. It opens at eight. It is closed on Monday.\n"
+                   "VI: Chúng tôi có một thư viện mới. Thư viện mở cửa lúc tám giờ sáng.\n"
+                   "1. Pick.\nA. a\nB. b\nVI: Chọn đi.\n")
+        self.assertIn("T009", codes(passage, "1. A\n"))
+        whole = passage.replace("tám giờ sáng.", "tám giờ sáng. Thứ Hai thư viện đóng cửa.")
+        self.assertNotIn("T009", codes(whole, "1. A\n"))
+
+    def test_negation_lost(self):
+        self.assertEqual(translation_codes(("You must not take photos.",
+                                            "Bạn phải chụp ảnh ở đây.")), ["T010"])
+        self.assertEqual(translation_codes(("You mustn't take photos.",
+                                            "Bạn không được chụp ảnh.")), [])
+        self.assertEqual(translation_codes(("I have never seen snow.",
+                                            "Tôi chưa bao giờ thấy tuyết.")), [])
+
     def test_copied_onto_two_questions(self):
         found = findings(*items(("My dog is small.", "Con chó của tôi nhỏ."),
                                 ("My cat is big.", "Con chó của tôi nhỏ.")), "T007")

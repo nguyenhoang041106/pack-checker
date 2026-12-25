@@ -10,18 +10,30 @@ GRADE_LIMITS = {**dict.fromkeys(range(1, 6), "A1"), **dict.fromkeys(range(6, 10)
                 **dict.fromkeys(range(10, 13), "B1")}
 
 WORD = re.compile(r"[^\W\d_]+(?:['\-][^\W\d_]+)*")
-NOT_WORDS = re.compile(r"(?:https?://|www\.)\S+|\S+@\S+|/[^/\s]{1,20}/|\S*\d\S*|"
-                       r"\b(?:[ap]\.m\.|e\.g\.|i\.e\.)", re.I)
-SENTENCE_START = re.compile(r"(?:^|[.!?:;]|\s[-–]\s)[\s\"'(\[_]*$")
+# Phonetic writing, abbreviations, and the letter groups of pronunciation items: (-ed), (oo).
+NOT_WORDS = re.compile(r"/[^/\s]{1,20}/|\b(?:[ap]\.m\.|e\.g\.|i\.e\.)|"
+                       r"[\[(]-?[a-z]{1,4}[\])]|(?<!\w)-[a-z]{1,4}\b", re.I)
+TOKEN = re.compile(r"\S+")
+NOT_A_WORD_TOKEN = re.compile(r"\d|@|https?://|www\.", re.I)
+# What can come just before the first word of a sentence. Only a short stretch before each
+# word is searched, so that a very long line does not take minutes.
+LOOK_BACK = 40
+AFTER_STOP = r"(?:[.!?:;]|\s[-–]\s)[\s\"'(\[_]*$"
+SENTENCE_START = re.compile(r"(?:^[\s\"'(\[_]*$|" + AFTER_STOP + ")")
+LATER_SENTENCE_START = re.compile(AFTER_STOP)
 SPECIAL = {"won't": ["will"], "can't": ["can"], "shan't": ["shall"], "ain't": []}
 
 
 def words_in(text):
     """(word, is it a possible proper noun, is it at the start of a sentence)."""
-    text = NOT_WORDS.sub(" ", text.translate(QUOTES))
+    text = TOKEN.sub(lambda t: " " if NOT_A_WORD_TOKEN.search(t.group()) else t.group(),
+                     text.translate(QUOTES))
+    text = NOT_WORDS.sub(" ", text)
     for found in WORD.finditer(text):
         word = found.group()
-        start = bool(SENTENCE_START.search(text[:found.start()]))
+        at = found.start()
+        pattern = SENTENCE_START if at <= LOOK_BACK else LATER_SENTENCE_START
+        start = bool(pattern.search(text[max(0, at - LOOK_BACK):at]))
         capital = word[0].isupper() and not word.isupper() and word != "I"
         lower = word.casefold()
         possessive = lower.endswith("'s")
@@ -55,7 +67,20 @@ def _where(numbers):
     return " and ".join(parts)
 
 
-def check_vocabulary(test, allow=(), lexicon=None):
+def _wrong_form_distractors(test, key_letters):
+    """Words offered only as wrong options beside other forms of the same word."""
+    out = set()
+    for q in test.questions:
+        texts = [o.text.casefold() for o in q.options]
+        for i, option in enumerate(q.options):
+            word = texts[i]
+            if option.label != key_letters.get(q.number) and len(word) >= 4 and any(
+                    j != i and other[:4] == word[:4] for j, other in enumerate(texts)):
+                out.add(word)
+    return out
+
+
+def check_vocabulary(test, allow=(), lexicon=None, key_letters=None, word_margin=0):
     lexicon = lexicon or default_lexicon()
     allowed = {w.casefold() for w in allow} | test.allow
     out = []
@@ -94,15 +119,22 @@ def check_vocabulary(test, allow=(), lexicon=None):
         if not capital:
             lower_case.add(word)
 
+    distractors = _wrong_form_distractors(test, key_letters or {})
     for word, (level, places) in seen.items():
         first = min((n for n in places if n is not None), default=None)
         if level is None:
             possible_name = word not in lower_case
             guess = "a name, a typo or a rare word" if possible_name else "a typo or a rare word"
-            out.append(Finding("V002", "info" if possible_name else "warning",
-                               f"'{word}' is not in the word list ({guess}): "
-                               f"{_where(places)}.", first))
+            severity = "info" if possible_name else "warning"
+            if not possible_name and word in distractors:
+                severity, guess = "info", "perhaps a deliberately wrong word form"
+            elif not possible_name and lexicon.compound(word):
+                severity, guess = "info", "it looks like two words written as one"
+            out.append(Finding("V002", severity, f"'{word}' is not in the word list "
+                               f"({guess}): {_where(places)}.", first))
         elif limit and LEVELS.index(level) > LEVELS.index(limit):
-            out.append(Finding("V001", "warning", f"'{word}' is {level}, above grade "
+            above = LEVELS.index(level) - LEVELS.index(limit)
+            severity = "info" if above <= word_margin else "warning"
+            out.append(Finding("V001", severity, f"'{word}' is {level}, above grade "
                                f"{test.grade} (limit {limit}): {_where(places)}.", first))
     return out
