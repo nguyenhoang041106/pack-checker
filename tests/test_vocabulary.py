@@ -91,6 +91,11 @@ class VocabularyCheck(unittest.TestCase):
     def test_unknown_word_may_be_a_typo(self):
         self.assertEqual(unknown("She likes her brekfast."), ["brekfast"])
 
+    def test_unknown_word_in_lower_case_is_a_warning_but_a_possible_name_is_a_note(self):
+        severity = lambda s: [f.severity for f in findings(*paper(s), "V002")]
+        self.assertEqual(severity("We study biodiversity."), ["warning"])
+        self.assertEqual(severity("Quyen sings."), ["info"])
+
     def test_hyphenated_word(self):
         self.assertEqual(flagged("It is a well-known park.") +
                          unknown("It is a well-known park."), [])

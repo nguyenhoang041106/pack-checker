@@ -89,3 +89,14 @@ Each entry says what was chosen and why. Dates are 2026.
   not checked.
 - **Questions with no sentence** (pronunciation and stress items) need no translation.
 - **Options need no translation.**
+
+## 25 Dec: what counts as "caught"
+
+- **A case is caught only if an error or a warning names it.** A note is counted
+  separately, because a tired reader skips notes.
+- **Unknown words:** a lower-case word that is not in the list is a warning (a typo or a
+  rare word). A capitalised one at the start of a sentence is a note, because it is
+  usually a name. This changed after "biodiversity" passed with only a note.
+- **Two sets of broken tests:** one written with the checks, and one written by a separate
+  agent that never saw the code. The first shows that the rules work as designed; only the
+  second says much about real use.

@@ -74,6 +74,7 @@ def check_vocabulary(test, allow=(), lexicon=None):
              if capital and (not start or possessive)}
 
     seen = {}  # word -> [level or None, set of places]
+    lower_case = set()  # words seen without a capital, so not a name
     for where, word, capital, start, possessive in occurrences:
         if capital and (not start or possessive or word in names):
             continue
@@ -90,12 +91,17 @@ def check_vocabulary(test, allow=(), lexicon=None):
             if all(levels):
                 level = max(levels, key=LEVELS.index)
         seen.setdefault(word, [level, set()])[1].add(where)
+        if not capital:
+            lower_case.add(word)
 
     for word, (level, places) in seen.items():
         first = min((n for n in places if n is not None), default=None)
         if level is None:
-            out.append(Finding("V002", "info", f"'{word}' is not in the word list (a typo, "
-                               f"a name or a rare word): {_where(places)}.", first))
+            possible_name = word not in lower_case
+            guess = "a name, a typo or a rare word" if possible_name else "a typo or a rare word"
+            out.append(Finding("V002", "info" if possible_name else "warning",
+                               f"'{word}' is not in the word list ({guess}): "
+                               f"{_where(places)}.", first))
         elif limit and LEVELS.index(level) > LEVELS.index(limit):
             out.append(Finding("V001", "warning", f"'{word}' is {level}, above grade "
                                f"{test.grade} (limit {limit}): {_where(places)}.", first))

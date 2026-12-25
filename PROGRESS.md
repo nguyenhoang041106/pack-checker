@@ -27,4 +27,11 @@ Done and tested:
   short, copied between questions, or with a changed number.
 - Word forms checked against the separate library lemminflect (see docs/decisions.md).
 
-Next: the deliberately broken tests and what they show.
+## Milestone 4: broken tests and what they show (25 Dec 2026)
+
+Done and tested:
+- `samples/broken/`: the good sample with one thing broken in each copy, including 8
+  defects the tool cannot see. `tools/scoreboard.py` reports caught and missed.
+- Result on this set: 31 of 33 claimed defects flagged, 2 only noted; 0 of 8 others.
+
+Next: Word file input, a blank sheet for a second solver, the blind evaluation set.
